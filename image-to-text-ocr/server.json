@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.faithdrivencreator/image-to-text-ocr",
+  "title": "Image to Text OCR API with Boxes, HEIC to JPG",
+  "description": "OCR for agents: image text with line boxes and confidence; HEIC and AVIF to upright JPG.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/fluidfaith/image-to-text-ocr",
+  "repository": {
+    "url": "https://github.com/faithdrivencreator/apify-agent-tools",
+    "source": "github",
+    "subfolder": "image-to-text-ocr"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=fluidfaith/image-to-text-ocr",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "OCR for agents: image text with line boxes and confidence; HEIC and AVIF to upright JPG.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
