@@ -1,0 +1,34 @@
+# Publishes a tool's server.json to the official MCP Registry (registry.modelcontextprotocol.io)
+# using GitHub Actions OIDC, so no personal token is needed. Run it by hand from the Actions tab
+# (or `gh workflow run mcp-registry.yml -f folder=<tool-folder>`).
+name: Publish to MCP Registry
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Tool folder with the server.json to publish (for example brand-kit-extractor)"
+        required: true
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --version || true
+      - name: Check the folder
+        env:
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          case "$FOLDER" in *[!a-z0-9-]*|"") echo "bad folder name"; exit 1;; esac
+          test -f "$FOLDER/server.json"
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        env:
+          FOLDER: ${{ inputs.folder }}
+        run: cd "$FOLDER" && ../mcp-publisher publish
