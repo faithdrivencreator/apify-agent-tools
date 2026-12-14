@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.faithdrivencreator/carousel-social-image-generator",
+  "title": "Carousel & Social Image Generator: Instagram, OG",
+  "description": "Slide text and a brand in: Instagram, LinkedIn, story and OG images as PNG links, plus a carousel PDF.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/fluidfaith/carousel-social-image-generator",
+  "repository": {
+    "url": "https://github.com/faithdrivencreator/apify-agent-tools",
+    "source": "github",
+    "subfolder": "carousel-social-image-generator"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=fluidfaith/carousel-social-image-generator",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token as \"Bearer <token>\" (or use Apify OAuth).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
